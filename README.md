@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 WaitWise – Intelligent Appointment and Virtual Queue Management Application
 
 WaitWise is a cross-platform mobile application designed to simplify appointment booking and virtual queue management for small service-based businesses such as salons, barbershops, and beauty studios.
