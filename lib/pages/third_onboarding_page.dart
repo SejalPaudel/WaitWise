@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wait_wise/pages/login_page.dart';
+import 'package:wait_wise/pages/second_onboarding_page.dart';
 
 class ThirdOnboardingPage extends StatelessWidget {
   const ThirdOnboardingPage({super.key});
@@ -123,6 +125,13 @@ class ThirdOnboardingPage extends StatelessWidget {
                           )
                       ),
                       onPressed: (){
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SecondOnboardingPage(),
+                          ),
+                        );
+
                       },
                       child: Text(
                         "Back",
@@ -144,9 +153,15 @@ class ThirdOnboardingPage extends StatelessWidget {
                           )
                       ),
                       onPressed: (){
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginPage(),
+                          ),
+                        );
                       },
                       child: Text(
-                        "Next",
+                        "Finish",
                         style: TextStyle(
                             fontSize: 15,
                             fontWeight: .bold

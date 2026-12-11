@@ -1,7 +1,30 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wait_wise/pages/first_onboarding_page.dart';
 
-class SplashScreenPage extends StatelessWidget {
+class SplashScreenPage extends StatefulWidget {
   const new({super.key});
+
+  @override
+  State<SplashScreenPage> createState() => _SplashScreenPageState();
+}
+
+class _SplashScreenPageState extends State<SplashScreenPage> {
+  @override
+  void initState() {
+      super.initState();
+
+      Future.delayed(Duration(seconds: 3), (){
+        if(!mounted) return;
+
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const FirstOnboardingPage(),
+          ),
+        );
+      });
+  }
+
 
   @override
   Widget build(BuildContext context) {

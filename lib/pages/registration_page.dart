@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wait_wise/pages/login_page.dart';
 import 'package:wait_wise/widgets/button_widget.dart';
 import 'package:wait_wise/widgets/field_widget.dart';
 
@@ -27,9 +28,19 @@ class _RegistrationPageState extends State<RegistrationPage> {
   void register(){
     if(!_globalKey.currentState!.validate()) return;
   }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    nameController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    const primaryGreen = Color(0xFF11796F);
     const textColor = Color(0xFF173B46);
 
     return Scaffold(
@@ -286,7 +297,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
                       TextButton(
                           onPressed: (){
-
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const LoginPage(),
+                                ),
+                            );
                           },
                           child: Text(
                             "Login",

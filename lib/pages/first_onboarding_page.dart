@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wait_wise/pages/login_page.dart';
+import 'package:wait_wise/pages/second_onboarding_page.dart';
 
 class FirstOnboardingPage extends StatelessWidget {
   const new({super.key});
@@ -34,6 +36,12 @@ class FirstOnboardingPage extends StatelessWidget {
                   //Skip Button
                   TextButton(
                     onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginPage(),
+                        ),
+                      );
                     },
                     child: Text(
                       "Skip",
@@ -125,6 +133,12 @@ class FirstOnboardingPage extends StatelessWidget {
                 height: 48,
                 child: ElevatedButton(
                   onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SecondOnboardingPage(),
+                      ),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     shape: RoundedRectangleBorder(
