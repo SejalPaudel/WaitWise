@@ -74,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
 
                   TextFormField(
                     decoration: InputDecoration(
-                      hintText: "Enter your email"
+                      hintText: "Enter your email",
                     ),
                   )
 
