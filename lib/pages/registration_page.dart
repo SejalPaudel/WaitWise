@@ -27,6 +27,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
   bool isConfirmObscure = true;
   void register(){
     if(!_globalKey.currentState!.validate()) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const LoginPage(),
+      ),
+    );
   }
 
   @override

@@ -35,6 +35,12 @@ class ThirdOnboardingPage extends StatelessWidget {
 
                   TextButton(
                     onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginPage(),
+                        ),
+                      );
                     },
                     child: Text(
                       "Skip",

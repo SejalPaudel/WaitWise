@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wait_wise/pages/customer_dashboard_page.dart';
 import 'package:wait_wise/pages/registration_page.dart';
 import 'package:wait_wise/widgets/button_widget.dart';
 import 'package:wait_wise/widgets/field_widget.dart';
@@ -20,6 +21,13 @@ class _LoginPageState extends State<LoginPage> {
 
   void login(){
     if(!_globalKey.currentState!.validate()) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const CustomerDashboardPage(),
+      ),
+    );
+
   }
 
   @override
