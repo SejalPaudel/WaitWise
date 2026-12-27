@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wait_wise/pages/bottom/appointment_page.dart';
+import 'package:wait_wise/pages/bottom/explore_page.dart';
+import 'package:wait_wise/pages/bottom/home_page.dart';
+import 'package:wait_wise/pages/bottom/profile_page.dart';
 
 class CustomerDashboardPage extends StatefulWidget {
   const new({super.key});
@@ -8,10 +12,38 @@ class CustomerDashboardPage extends StatefulWidget {
 }
 
 class _CustomerDashboardPageState extends State<CustomerDashboardPage> {
+  int _selectedIndex = 0;
+
+  List<Widget> bottomButtonPage = [
+    HomePage(),
+    ExplorePage(),
+    AppointmentPage(),
+    ProfilePage(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
+      body: bottomButtonPage[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.explore), label: "Explore"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.schedule),
+            label: "Appointment",
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
+        selectedItemColor: Colors.blue,
+        unselectedItemColor: Colors.black,
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
     );
   }
 }
