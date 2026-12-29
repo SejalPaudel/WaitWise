@@ -24,7 +24,7 @@ class _CustomerDashboardPageState extends State<CustomerDashboardPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: bottomButtonPage[_selectedIndex],
+      body: IndexedStack(index: _selectedIndex, children: bottomButtonPage),
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
@@ -35,7 +35,9 @@ class _CustomerDashboardPageState extends State<CustomerDashboardPage> {
           ),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
-        selectedItemColor: Colors.blue,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: const Color.fromARGB(255, 212, 203, 203),
+        selectedItemColor: Theme.of(context).colorScheme.secondary,
         unselectedItemColor: Colors.black,
         currentIndex: _selectedIndex,
         onTap: (index) {
