@@ -10,6 +10,7 @@ class FieldWidget extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.suffixIcon,
     this.onSuffixPressed,
+    this.prefixIcon,
   });
 
   final TextEditingController controller;
@@ -19,10 +20,11 @@ class FieldWidget extends StatelessWidget {
   final TextInputType keyboardType;
   final IconData? suffixIcon;
   final VoidCallback? onSuffixPressed;
+  final IconData? prefixIcon;
 
   @override
   Widget build(BuildContext context) {
-    const primaryGreen = Color(0xFF11796F);
+    final primaryGreen = Theme.of(context).colorScheme.primary;
     return TextFormField(
       controller: controller,
       obscureText: isObscure,
@@ -30,31 +32,22 @@ class FieldWidget extends StatelessWidget {
 
       decoration: InputDecoration(
         hintText: labelText,
-        contentPadding: .symmetric(
-          horizontal: 15,
-          vertical: 17,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        contentPadding: .symmetric(horizontal: 15, vertical: 17),
+        //border
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-            color: Colors.black
-          ),
+          borderSide: BorderSide(color: Colors.black),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-            color: primaryGreen,
-            width: 1.5
-          ),
+          borderSide: BorderSide(color: primaryGreen, width: 1.5),
         ),
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
         //suffix icon
-        suffixIcon: suffixIcon == null ? null : IconButton(
-            onPressed: onSuffixPressed,
-            icon: Icon(suffixIcon),
-        ),
+        suffixIcon: suffixIcon == null
+            ? null
+            : IconButton(onPressed: onSuffixPressed, icon: Icon(suffixIcon)),
       ),
 
       validator: validator,

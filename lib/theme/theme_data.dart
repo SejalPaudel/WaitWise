@@ -24,5 +24,15 @@ ThemeData getApplicationTheme() {
         color: textColor,
       ),
     ),
+
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: primaryGreen,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        textStyle: const TextStyle(fontFamily: "Roboto Regular", fontSize: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+    ),
   );
 }
