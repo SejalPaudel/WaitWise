@@ -112,6 +112,8 @@ class OnboardingWidget extends StatelessWidget {
               ),
             ),
 
+            const SizedBox(height: 10),
+
             ButtonWidget(text: nextButtonText, onPressed: onNext),
           ],
         ),

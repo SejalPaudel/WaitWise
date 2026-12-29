@@ -24,7 +24,6 @@ class FieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryGreen = Theme.of(context).colorScheme.primary;
     return TextFormField(
       controller: controller,
       obscureText: isObscure,
@@ -33,16 +32,7 @@ class FieldWidget extends StatelessWidget {
       decoration: InputDecoration(
         hintText: labelText,
         contentPadding: .symmetric(horizontal: 15, vertical: 17),
-        //border
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Colors.black),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: primaryGreen, width: 1.5),
-        ),
+
         prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
         //suffix icon
         suffixIcon: suffixIcon == null
