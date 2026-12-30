@@ -115,7 +115,7 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 15),
 
-            //reusable business card 
+            //reusable business card
             const BusinessCardWidget(
               name: "Haven Hair Station",
               category: "Hair Salon",

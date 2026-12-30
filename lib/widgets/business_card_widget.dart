@@ -16,81 +16,118 @@ class BusinessCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const textColor = Color(0xFF173B46);
+    final theme = Theme.of(context);
+    final primaryColor = theme.colorScheme.primary;
+    final textColor = theme.colorScheme.secondary;
 
     return Container(
       width: double.infinity,
-      padding: const .all(12),
+      padding: const .all(14),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black54),
-        borderRadius: BorderRadius.circular(15),
+        color: theme.colorScheme.surface,
+        border: Border.all(color: Color(0xFFE4ECEA)),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0A173B46),
+            blurRadius: 16,
+            offset: Offset(0, 6),
+          ),
+        ],
       ),
       child: Row(
         children: [
           Container(
-            height: 55,
-            width: 55,
+            height: 64,
+            width: 64,
             decoration: BoxDecoration(
-              color: Colors.grey.shade200,
-              borderRadius: BorderRadius.circular(10),
+              color: const Color(0xFFEAF4F1),
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.storefront_outlined,
               size: 30,
-              color: textColor,
+              color: primaryColor,
             ),
           ),
-          const SizedBox(width: 15),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   name,
-                  style: const TextStyle(
-                    fontSize: 13,
+                  style: TextStyle(
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: textColor,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 8),
                 Row(
                   children: [
-                    Expanded(
-                      child: Text(
-                        category,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: Colors.black87,
+                    Flexible(
+                      child: Container(
+                        padding: const .symmetric(horizontal: 9, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF1F6F4),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          category,
+                          style: TextStyle(fontSize: 11, color: textColor),
                         ),
                       ),
                     ),
-                    Text(
-                      distance,
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: Colors.black87,
+
+                    const SizedBox(width: 8),
+
+                    //distance in card
+                    Icon(
+                      Icons.location_on_outlined,
+                      size: 15,
+                      color: Colors.grey.shade600,
+                    ),
+
+                    const SizedBox(width: 2),
+
+                    Flexible(
+                      child: Text(
+                        distance,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.grey.shade700,
+                        ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 3),
-                Row(
-                  children: [
-                    const Expanded(
-                      child: Text(
+                const SizedBox(height: 10),
+                Container(
+                  padding: .symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF4F8F6),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.schedule_outlined,
+                        size: 16,
+                        color: primaryColor,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
                         'SmartWait',
                         style: TextStyle(fontSize: 10, color: Colors.black87),
                       ),
-                    ),
-                    Text(
-                      waitTime,
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: Colors.black87,
+                      const Spacer(),
+                      Text(
+                        waitTime,
+                        style: TextStyle(fontSize: 10, color: textColor),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
